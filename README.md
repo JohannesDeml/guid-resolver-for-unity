@@ -38,6 +38,7 @@ This repo was created out of the need to have a better experience doing PR revie
 - [x] gitlab
 - [x] bitbucket server
 - [x] codeberg
+- [ ] Probably a lot more - If you find a domain/system that has issues, please create an issue
 
 ## Setup
 
@@ -51,7 +52,7 @@ This repo was created out of the need to have a better experience doing PR revie
 
 ### Browser Setup from Stores
 
-1. Install the chrome extension from [Chrome WebStore](https://chromewebstore.google.com/detail/guid-resolver-for-unity/pninecjapjolgfabndjmdifemkggmieg) / [Firefox Add-Ons](https://addons.mozilla.org/en-US/firefox/addon/guid-resolver-for-unity/)
+1. Install the extension from [Chrome WebStore](https://chromewebstore.google.com/detail/guid-resolver-for-unity/pninecjapjolgfabndjmdifemkggmieg) / [Firefox Add-Ons](https://addons.mozilla.org/en-US/firefox/addon/guid-resolver-for-unity/) / [Microsoft Edge Store](https://microsoftedge.microsoft.com/addons/detail/njeifnnleaaaekfomfgbkgpphcpbccae)
 2. Open the extension from your browser menu bar and click `browse` to choose the mapping file you generated in step 2 (or drop the file onto the drop area).
 3. Reload your current page - If you can't see any mapping applied you can use the `Re-scan` button in the extension popup.
 

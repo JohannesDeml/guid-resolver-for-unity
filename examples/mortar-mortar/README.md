@@ -6,3 +6,5 @@ This project is hosted on 4 different sites, so you can have a look at all 4 to 
 * https://bitbucket.org/johannski/mortar-mortar-ggj2020
 
 A good example file to see the resolving is `Assets/_Project/00_ScriptableObjects/Level/LevelListAsset.asset`
+
+The guid mapping file can be found here: [guid-mapping.json](./guid-mapping.json)
