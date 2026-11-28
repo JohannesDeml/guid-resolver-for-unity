@@ -62,12 +62,19 @@ This repo was created out of the need to have a better experience doing PR revie
 
 ### Firefox development setup
 
-1. Go to about:debugging#/runtime/this-firefox
+1. Go to `about:debugging#/runtime/this-firefox`
 2. Click on `Load Temporary Add-on...` and select The folder `chrome/content`
 
 ## Troubleshooting
 * Firefox closes the popup while its file picker is open. Clicking `browse` in the popup therefore opens the extension in its own small window, where you can pick the file (you can also use the pop-out button in the top right of the popup).
-* For firefox, the addon will ask for permission every time you open a webpage. You can right-click on the addon to allow the addon for all content of the currently open domain
+
+* For firefox, the addon **will ask for permission every time you open a webpage**. You can right-click on the addon to allow the addon for all content of the currently open domain. You can also go to the add-on settings and enable `Access your data for all websites` under the tab `Permissions and Data`.
+
+  | Enable per domain                                            | Enable for all domains (recommended)                         |
+  | ------------------------------------------------------------ | ------------------------------------------------------------ |
+  | ![Firefox allow for Domain Dropdown](./docs/firefox-allow-for-domain.png) | ![Firefox allow for all Domains](./docs/firefox-allow-for-all-domains.png) |
+
+   
 
 ## License
 
