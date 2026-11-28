@@ -502,10 +502,15 @@ function initIfMatchingDomain()
     return;
   }
 
-  // Add listener to run the script when the page is loaded
-  addEventListener("load", (event) => {
+  // Scan once the page has loaded. Firefox injects content scripts only after
+  // the page has finished loading, so the load event may already be over.
+  if (document.readyState === "complete") {
     addGuidLabels();
-  });
+  } else {
+    addEventListener("load", function () {
+      addGuidLabels();
+    });
+  }
 }
 
 initIfMatchingDomain();
