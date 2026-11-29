@@ -105,6 +105,27 @@ chrome.runtime.onMessage.addListener(function (request, sender) {
   }
 });
 
+// Access to websites was granted (Firefox: after install or from the popup card).
+// Label the open pages that should have labels; tabs opened earlier have no content script yet.
+chrome.permissions.onAdded.addListener(function (permissions) {
+  if (!permissions.origins || permissions.origins.length === 0) {
+    return;
+  }
+  var contentScript = chrome.runtime.getManifest().content_scripts[0];
+  chrome.tabs.query({}, function (tabs) {
+    (tabs || []).forEach(function (tab) {
+      if (!isGuidResolverUrl(tab.url)) {
+        return;
+      }
+      chrome.tabs.sendMessage(tab.id, { message: 'addGuidLabels' }).catch(function () {
+        var target = { tabId: tab.id };
+        return Promise.resolve(contentScript.css && chrome.scripting.insertCSS({ target: target, files: contentScript.css }))
+          .then(function () { return chrome.scripting.executeScript({ target: target, files: contentScript.js }); });
+      }).catch(function () {}); // pages the extension can't run on
+    });
+  });
+});
+
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.url) {
     // A new page: the old count no longer applies, the next scan reports a new one

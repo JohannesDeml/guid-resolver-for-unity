@@ -836,6 +836,47 @@ body.is-window .app {
   to { transform: translateX(250%); }
 }
 
+.permission-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+
+.permission-card__title {
+  font-weight: 700;
+}
+
+.permission-card__text {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.permission-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.button--ghost:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
 .alert {
   display: flex;
   margin-bottom: 12px;

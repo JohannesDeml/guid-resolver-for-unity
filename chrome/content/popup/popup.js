@@ -97,6 +97,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   setupTabs();
   setupFileUpload();
   document.getElementById('rescanButton').addEventListener('click', rescanPage);
+  setupPermissionCard();
 
   updateFileList();
   loadPageStatus();
@@ -303,6 +304,64 @@ async function rescanPage() {
     button.disabled = false;
     button.classList.remove('is-busy');
     label.textContent = 'Re-scan';
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Website access. Firefox lets users withhold or revoke the host permission;
+// without it, pages are only labelled when the popup's Re-scan is used.
+// Users who only want that can hide the card for good.
+
+const ALL_SITES = { origins: ['<all_urls>'] };
+const PERMISSION_CARD_HIDDEN = 'ui.permissionCardHidden';
+
+function permissionCardHidden() {
+  try {
+    return localStorage.getItem(PERMISSION_CARD_HIDDEN) === 'true';
+  } catch (e) {
+    return false;
+  }
+}
+
+function hidePermissionCard() {
+  try {
+    localStorage.setItem(PERMISSION_CARD_HIDDEN, 'true');
+  } catch (e) {
+    // Not saved: hidden until the popup closes
+  }
+  document.getElementById('permissionCard').hidden = true;
+}
+
+function setupPermissionCard() {
+  if (permissionCardHidden()) return;
+  document.getElementById('permissionButton').addEventListener('click', requestAllSites);
+  document.getElementById('permissionHide').addEventListener('click', hidePermissionCard);
+  chrome.permissions.onAdded.addListener(updatePermissionCard);
+  chrome.permissions.onRemoved.addListener(updatePermissionCard);
+  updatePermissionCard();
+}
+
+async function updatePermissionCard() {
+  let granted = true;
+  try {
+    granted = await chrome.permissions.contains(ALL_SITES);
+  } catch (e) {
+    // Unknown: don't nag
+  }
+  document.getElementById('permissionCard').hidden = granted || permissionCardHidden();
+  return granted;
+}
+
+async function requestAllSites() {
+  let granted = false;
+  try {
+    // Must be the first call in the click handler, or Firefox rejects it
+    granted = await chrome.permissions.request(ALL_SITES);
+  } catch (e) {
+    granted = false;
+  }
+  if (granted && await updatePermissionCard()) {
+    rescanPage();
   }
 }
 

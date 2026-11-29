@@ -44,6 +44,15 @@
         </div>
       </div>
 
+      <div class="permission-card" id="permissionCard" hidden>
+        <span class="permission-card__title">Allow access to websites</span>
+        <span class="permission-card__text">Automatically scan websites for labels when opening without the need to press <span class="nowrap">Re-scan</span>.</span>
+        <span class="permission-card__actions">
+          <button class="button button--primary" id="permissionButton" type="button">Auto-allow</button>
+          <button class="button button--ghost" id="permissionHide" type="button">Hide</button>
+        </span>
+      </div>
+
       <section class="first-run" id="firstRun" hidden>
         <ol class="steps">
           <li class="steps__item"><span class="steps__num" aria-hidden="true">1</span><span>In Unity, run <b>Assets › Generate Full GUID Mapping</b></span></li>
