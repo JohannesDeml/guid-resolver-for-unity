@@ -74,136 +74,165 @@ function reportGuidStats() {
   }
 }
 
+// Distinct GUIDs of the labels on the page, for the badge. Text a site keeps twice
+// (e.g. GitLab's plain and highlighted code layers) or a GUID used several times
+// in a file is only counted once.
+var resolvedGuids = new Set();
+var unresolvedGuids = new Set();
+var scanMatchCount = 0;
+var scanNodeCount = 0;
+
+// Create a label element. The asset name is drawn by CSS (::after with attr()),
+// so it is never part of the page text: copying code does not copy the labels,
+// and asset names are never parsed as HTML.
+function createTag(guid) {
+  var entry = guidLookup[guid];
+  var tag = document.createElement('span');
+  tag.className = 'guidResolverTag';
+  tag.dataset.guid = guid;
+  tag.tabIndex = 0;
+  if (entry && entry.fileName) {
+    tag.dataset.guidName = entry.fileName;
+    resolvedGuids.add(guid);
+  } else {
+    unresolvedGuids.add(guid);
+    tag.classList.add('guidResolverTag--missing');
+    tag.dataset.guidName = 'unresolved';
+    tag.title = 'No loaded mapping contains this GUID';
+  }
+  scanMatchCount++;
+  return tag;
+}
+
+function isGuidTag(node) {
+  return !!node && node.nodeType === Node.ELEMENT_NODE && node.classList.contains('guidResolverTag');
+}
+
+var skipParents = { SCRIPT: true, STYLE: true, NOSCRIPT: true, TEXTAREA: true };
+
+// Text nodes worth scanning: long enough for a GUID, not in scripts, styles,
+// editable text or the hover card
+function isScannableText(node) {
+  if (!node.nodeValue || node.nodeValue.length < 32) {
+    return false;
+  }
+  var parent = node.parentNode;
+  if (!parent || skipParents[parent.nodeName]) {
+    return false;
+  }
+  return !(guidCard && guidCard.contains(parent));
+}
+
+// Collect all text nodes with possible GUID values (default)
+function traverseTextNodes(element) {
+  var treeWalker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+
+  // Cache all nodes to be able to add nodes while traversing
+  var textNodes = [];
+  while (treeWalker.nextNode()) {
+    if (isScannableText(treeWalker.currentNode)) {
+      textNodes.push(treeWalker.currentNode);
+    }
+  }
+
+  textNodes.forEach(function(node) {
+    processTextNode(node);
+  });
+}
+
+// Insert a label after each GUID in a text node by splitting the node.
+// Works from the last match backwards, so earlier offsets stay valid.
+function processTextNode(node) {
+  var text = node.nodeValue;
+  var matches = [];
+  var match;
+  guidRegex.lastIndex = 0;
+  while ((match = guidRegex.exec(text)) !== null) {
+    if (match[0] !== invalidGuid) {
+      matches.push({ guid: match[0], end: match.index + match[0].length });
+    }
+  }
+  for (var i = matches.length - 1; i >= 0; i--) {
+    // Already labelled: the node ends with this GUID and a label follows
+    if (matches[i].end === text.length && isGuidTag(node.nextSibling)) {
+      continue;
+    }
+    var rest = node.splitText(matches[i].end);
+    rest.parentNode.insertBefore(createTag(matches[i].guid), rest);
+  }
+  scanNodeCount++;
+}
+
+
+// collect all special github elements with data-code-text attribute
+function traverseDataCodeTextElements(element) {
+  var treeWalker = document.createTreeWalker(element, NodeFilter.SHOW_ELEMENT, {
+    acceptNode: function(node) {
+      if (node.hasAttribute('data-code-text') && node.getAttribute('data-code-text').length >= 32) {
+        return NodeFilter.FILTER_ACCEPT;
+      }
+      return NodeFilter.FILTER_SKIP;
+    }
+  }, false);
+
+  // Cache all elements to be able to add elements while traversing
+  var dataCodeTextElements = [];
+  if (treeWalker.currentNode.nodeType === Node.ELEMENT_NODE && treeWalker.currentNode.hasAttribute('data-code-text')
+      && treeWalker.currentNode.getAttribute('data-code-text').length >= 32) {
+    dataCodeTextElements.push(treeWalker.currentNode);
+  }
+  while (treeWalker.nextNode()) {
+    var element = treeWalker.currentNode;
+    dataCodeTextElements.push(element);
+  }
+
+  dataCodeTextElements.forEach(function(element) {
+    processElementWithCodeTextAttribute(element);
+  });
+}
+
+// Function to process an element with data-code-text attribute
+// Tag elements need to be added in between the attributes to give them a special style
+function processElementWithCodeTextAttribute(element) {
+  var originalContent = element.getAttribute('data-code-text');
+  var matches = originalContent.match(guidRegex);
+  var currentIndex = 0;
+  if (matches) {
+    for (var i = 0; i < matches.length; i++) {
+      var match = matches[i];
+      if (match === invalidGuid) {
+        continue;
+      }
+
+      var index = originalContent.indexOf(match, currentIndex);
+      // Already labelled: the element ends with this GUID and a label follows
+      if (index + match.length === originalContent.length && isGuidTag(element.nextSibling)) {
+        continue;
+      }
+      var upToMatch = originalContent.substring(currentIndex, index + match.length);
+      var afterMatch = originalContent.substring(index + match.length);
+      currentIndex = index + match.length;
+
+      var upToMatchElement = element.cloneNode(true);
+      upToMatchElement.setAttribute('data-code-text', upToMatch);
+      element.parentNode.insertBefore(upToMatchElement, element);
+      upToMatchElement.parentNode.insertBefore(createTag(match), upToMatchElement.nextSibling);
+      element.setAttribute('data-code-text', afterMatch);
+    }
+  }
+}
+
+function updateScanStats() {
+  lastStats = { resolved: resolvedGuids.size, unresolved: unresolvedGuids.size, noMapping: false };
+  guidLabelsOnPage = resolvedGuids.size + unresolvedGuids.size > 0;
+}
+
 function runGuidReplacer() {
   console.log("Running unity guid replacer");
-  var matchCount = 0;
-  var nodeCount = 0;
-  // Distinct GUIDs, so text a site keeps twice (e.g. a hidden copy of the code)
-  // or a GUID used several times in a file is only counted once
-  var resolvedGuids = new Set();
-  var unresolvedGuids = new Set();
-
-  // Create a label element. The asset name is drawn by CSS (::after with attr()),
-  // so it is never part of the page text: copying code does not copy the labels,
-  // and asset names are never parsed as HTML.
-  function createTag(guid) {
-    var entry = guidLookup[guid];
-    var tag = document.createElement('span');
-    tag.className = 'guidResolverTag';
-    tag.dataset.guid = guid;
-    tag.tabIndex = 0;
-    if (entry && entry.fileName) {
-      tag.dataset.guidName = entry.fileName;
-      resolvedGuids.add(guid);
-    } else {
-      unresolvedGuids.add(guid);
-      tag.classList.add('guidResolverTag--missing');
-      tag.dataset.guidName = 'unresolved';
-      tag.title = 'No loaded mapping contains this GUID';
-    }
-    matchCount++;
-    return tag;
-  }
-
-  var skipParents = { SCRIPT: true, STYLE: true, NOSCRIPT: true, TEXTAREA: true };
-
-  // Collect all text nodes with possible GUID values (default)
-  function traverseTextNodes(element) {
-    var treeWalker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
-
-    // Cache all nodes to be able to add nodes while traversing
-    var textNodes = [];
-    while (treeWalker.nextNode()) {
-      var node = treeWalker.currentNode;
-
-      // Skip nodes that are too short to contain a GUID
-      if (!node.nodeValue || node.nodeValue.length < 32) {
-        continue;
-      }
-
-      // Skip script, style and editable text
-      if (!node.parentNode || skipParents[node.parentNode.nodeName]) {
-        continue;
-      }
-
-      textNodes.push(node);
-    }
-
-    textNodes.forEach(function(node) {
-      processTextNode(node);
-    });
-  }
-
-  // Insert a label after each GUID in a text node by splitting the node.
-  // Works from the last match backwards, so earlier offsets stay valid.
-  function processTextNode(node) {
-    var text = node.nodeValue;
-    var matches = [];
-    var match;
-    guidRegex.lastIndex = 0;
-    while ((match = guidRegex.exec(text)) !== null) {
-      if (match[0] !== invalidGuid) {
-        matches.push({ guid: match[0], end: match.index + match[0].length });
-      }
-    }
-    for (var i = matches.length - 1; i >= 0; i--) {
-      var rest = node.splitText(matches[i].end);
-      rest.parentNode.insertBefore(createTag(matches[i].guid), rest);
-    }
-    nodeCount++;
-  }
-
-
-  // collect all special github elements with data-code-text attribute
-  function traverseDataCodeTextElements(element) {
-    var treeWalker = document.createTreeWalker(element, NodeFilter.SHOW_ELEMENT, {
-      acceptNode: function(node) {
-        if (node.hasAttribute('data-code-text') && node.getAttribute('data-code-text').length >= 32) {
-          return NodeFilter.FILTER_ACCEPT;
-        }
-        return NodeFilter.FILTER_SKIP;
-      }
-    }, false);
-
-    // Cache all elements to be able to add elements while traversing
-    var dataCodeTextElements = [];
-    while (treeWalker.nextNode()) {
-      var element = treeWalker.currentNode;
-      dataCodeTextElements.push(element);
-    }
-
-    dataCodeTextElements.forEach(function(element) {
-      processElementWithCodeTextAttribute(element);
-    });
-  }
-
-  // Function to process an element with data-code-text attribute
-  // Tag elements need to be added in between the attributes to give them a special style
-  function processElementWithCodeTextAttribute(element) {
-    var originalContent = element.getAttribute('data-code-text');
-    var matches = originalContent.match(guidRegex);
-    var currentIndex = 0;
-    if (matches) {
-      for (var i = 0; i < matches.length; i++) {
-        var match = matches[i];
-        if (match === invalidGuid) {
-          continue;
-        }
-
-        var index = originalContent.indexOf(match, currentIndex);
-        var upToMatch = originalContent.substring(currentIndex, index + match.length);
-        var afterMatch = originalContent.substring(index + match.length);
-        currentIndex = index + match.length;
-
-        var upToMatchElement = element.cloneNode(true);
-        upToMatchElement.setAttribute('data-code-text', upToMatch);
-        element.parentNode.insertBefore(upToMatchElement, element);
-        upToMatchElement.parentNode.insertBefore(createTag(match), upToMatchElement.nextSibling);
-        element.setAttribute('data-code-text', afterMatch);
-      }
-    }
-  }
-
+  scanMatchCount = 0;
+  scanNodeCount = 0;
+  resolvedGuids.clear();
+  unresolvedGuids.clear();
 
   // measure time
   var startTime = performance.now();
@@ -229,9 +258,88 @@ function runGuidReplacer() {
     traverseDataCodeTextElements(document.body);
   }
 
-  lastStats = { resolved: resolvedGuids.size, unresolved: unresolvedGuids.size, noMapping: false };
-  guidLabelsOnPage = resolvedGuids.size + unresolvedGuids.size > 0;
-  console.log("Found " + matchCount + " matches" + " in " + nodeCount + " nodes (duration: " + (performance.now() - startTime) + " ms)");
+  updateScanStats();
+  watchForNewContent();
+  console.log("Found " + scanMatchCount + " matches" + " in " + scanNodeCount + " nodes (duration: " + (performance.now() - startTime) + " ms)");
+}
+
+// ---------------------------------------------------------------------------
+// Content a site renders after the scan is labelled as it appears, e.g. GitLab
+// highlights code in chunks while scrolling and draws each line twice (a
+// transparent text layer over the highlighted one), so both layers need labels.
+
+var guidObserver = null;
+var pendingRoots = [];
+var pendingTimer = null;
+
+function watchForNewContent() {
+  if (guidObserver) {
+    // Drop the changes the scan itself just made
+    guidObserver.takeRecords();
+    return;
+  }
+  guidObserver = new MutationObserver(queueAddedNodes);
+  guidObserver.observe(document.body, { childList: true, subtree: true });
+}
+
+function mayContainGuid(node) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    return node.nodeValue.length >= 32;
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE || isGuidTag(node) || node === guidCard) {
+    return false;
+  }
+  if (node.textContent.length >= 32) {
+    return true;
+  }
+  return window.location.hostname === "github.com"
+    && (node.hasAttribute('data-code-text') || !!node.querySelector('[data-code-text]'));
+}
+
+function queueAddedNodes(records) {
+  for (var i = 0; i < records.length; i++) {
+    var added = records[i].addedNodes;
+    for (var j = 0; j < added.length; j++) {
+      if (mayContainGuid(added[j])) {
+        pendingRoots.push(added[j]);
+      }
+    }
+  }
+  if (pendingRoots.length > 0 && !pendingTimer) {
+    pendingTimer = setTimeout(labelNewContent, 100);
+  }
+}
+
+function labelNewContent() {
+  pendingTimer = null;
+  var roots = pendingRoots;
+  pendingRoots = [];
+  // The mapping changed meanwhile: the page is scanned again anyway
+  if (!guidLoaded) {
+    return;
+  }
+  var countBefore = resolvedGuids.size + unresolvedGuids.size;
+  roots.forEach(function (root) {
+    if (!root.isConnected || (guidCard && guidCard.contains(root))) {
+      return;
+    }
+    if (root.nodeType === Node.TEXT_NODE) {
+      if (isScannableText(root)) {
+        processTextNode(root);
+      }
+      return;
+    }
+    traverseTextNodes(root);
+    if (window.location.hostname === "github.com") {
+      traverseDataCodeTextElements(root);
+    }
+  });
+  guidObserver.takeRecords();
+  // The badge only changes when a GUID is new to the page
+  if (resolvedGuids.size + unresolvedGuids.size !== countBefore) {
+    updateScanStats();
+    reportGuidStats();
+  }
 }
 
 // Add listener to run the script when the url is updated
