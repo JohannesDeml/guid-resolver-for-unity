@@ -8,9 +8,6 @@
 
 *Resolve GUIDs to their asset names on the web*
 
-> [!NOTE]
-> The extensions got taken down on the Chrome and Microsoft edge stores due to trademark infringement claims (from Enftracer.ai acting on behalf of Unity) even after changing the logo and name to make it clear that this is not from Unity ([See thread](https://discussions.unity.com/t/copyright-infringement-claim-from-tracer-ai-for-open-source-tool/1683668)). I now reuploaded the extension again, this time with disclaimers and no infringements. If you installed the addon previously, you will probably need to uninstall and reinstall from the new link in order to get updates. And if you like it, please leave a review so the visiblity for the new extension is increased.
-
 This repo was created out of the need to have a better experience doing PR reviews of unity assets. Since GUIDs are not easily readable, adding information on the asset name it is actually liking to gives a lot more context on changes.
 
 ## Features
@@ -20,17 +17,16 @@ This repo was created out of the need to have a better experience doing PR revie
 * HTML dom will be traversed to find all GUIDs and are enriched with the meta data from the json
 * Labels follow the page's light or dark theme and are not copied along with the code
 * Hover a label to see which mapping it comes from and copy the asset name or GUID
-* Look up any GUID, or its first characters, in the popup's Lookup tab
 * Very helpful for code reviews and projects which heavily rely on ScriptableObjects
 * Comes in light and dark theme
-* Search for guids right in the window
+* Lookup guids right in the window
 
 ### Supported Browsers
 
 - [x] [Chrome](https://chromewebstore.google.com/detail/guid-resolver-for-unity/pninecjapjolgfabndjmdifemkggmieg)
 - [x] [Firefox](https://addons.mozilla.org/en-US/firefox/addon/guid-resolver-for-unity/)
 - [x] [Edge](https://microsoftedge.microsoft.com/addons/detail/njeifnnleaaaekfomfgbkgpphcpbccae)
-- [ ] Safari
+- [ ] Safari (Working prototype on `feature/safari-support`, but I only plan to support it if adoption of the project is high enough)
 
 ### Supported Pages
 
@@ -38,7 +34,7 @@ This repo was created out of the need to have a better experience doing PR revie
 - [x] gitlab
 - [x] bitbucket server
 - [x] codeberg
-- [ ] Probably a lot more - If you find a domain/system that has issues, please create an issue
+- [x] Probably a lot more - If you find a domain/system that has issues, please create an issue
 
 ## Setup
 
