@@ -1,0 +1,581 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		26580DAE30BE156900FC5DB7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26580DAD30BE156900FC5DB7 /* AppDelegate.swift */; };
+		26580DB230BE156900FC5DB7 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 26580DB030BE156900FC5DB7 /* Main.html */; };
+		26580DB430BE156900FC5DB7 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 26580DB330BE156900FC5DB7 /* Icon.png */; };
+		26580DB630BE156900FC5DB7 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 26580DB530BE156900FC5DB7 /* Style.css */; };
+		26580DB830BE156900FC5DB7 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 26580DB730BE156900FC5DB7 /* Script.js */; };
+		26580DBA30BE156900FC5DB7 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26580DB930BE156900FC5DB7 /* ViewController.swift */; };
+		26580DBD30BE156900FC5DB7 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 26580DBB30BE156900FC5DB7 /* Main.storyboard */; };
+		26580DBF30BE156A00FC5DB7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 26580DBE30BE156A00FC5DB7 /* Assets.xcassets */; };
+		26580DC630BE156A00FC5DB7 /* GUID Resolver for Unity Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 26580DC530BE156A00FC5DB7 /* GUID Resolver for Unity Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		26580DCB30BE156A00FC5DB7 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26580DCA30BE156A00FC5DB7 /* SafariWebExtensionHandler.swift */; };
+		26580DD930BE156A00FC5DB7 /* content in Resources */ = {isa = PBXBuildFile; fileRef = 26580DD730BE156A00FC5DB7 /* content */; };
+		26580DDA30BE156A00FC5DB7 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 26580DD830BE156A00FC5DB7 /* manifest.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		26580DC730BE156A00FC5DB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 26580DA230BE156900FC5DB7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 26580DC430BE156A00FC5DB7;
+			remoteInfo = "GUID Resolver for Unity Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		26580DD230BE156A00FC5DB7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				26580DC630BE156A00FC5DB7 /* GUID Resolver for Unity Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		26580DAA30BE156900FC5DB7 /* GUID Resolver for Unity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "GUID Resolver for Unity.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		26580DAD30BE156900FC5DB7 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		26580DB130BE156900FC5DB7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		26580DB330BE156900FC5DB7 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		26580DB530BE156900FC5DB7 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		26580DB730BE156900FC5DB7 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		26580DB930BE156900FC5DB7 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		26580DBC30BE156900FC5DB7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		26580DBE30BE156A00FC5DB7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		26580DC030BE156A00FC5DB7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		26580DC530BE156A00FC5DB7 /* GUID Resolver for Unity Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "GUID Resolver for Unity Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		26580DCA30BE156A00FC5DB7 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		26580DCC30BE156A00FC5DB7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		26580DD730BE156A00FC5DB7 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../../../chrome/content; sourceTree = "<group>"; };
+		26580DD830BE156A00FC5DB7 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../chrome/manifest.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		26580DA730BE156900FC5DB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		26580DC230BE156A00FC5DB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		26580DA130BE156900FC5DB7 = {
+			isa = PBXGroup;
+			children = (
+				26580DAC30BE156900FC5DB7 /* GUID Resolver for Unity */,
+				26580DC930BE156A00FC5DB7 /* GUID Resolver for Unity Extension */,
+				26580DAB30BE156900FC5DB7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		26580DAB30BE156900FC5DB7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				26580DAA30BE156900FC5DB7 /* GUID Resolver for Unity.app */,
+				26580DC530BE156A00FC5DB7 /* GUID Resolver for Unity Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		26580DAC30BE156900FC5DB7 /* GUID Resolver for Unity */ = {
+			isa = PBXGroup;
+			children = (
+				26580DAD30BE156900FC5DB7 /* AppDelegate.swift */,
+				26580DB930BE156900FC5DB7 /* ViewController.swift */,
+				26580DBB30BE156900FC5DB7 /* Main.storyboard */,
+				26580DBE30BE156A00FC5DB7 /* Assets.xcassets */,
+				26580DC030BE156A00FC5DB7 /* Info.plist */,
+				26580DAF30BE156900FC5DB7 /* Resources */,
+			);
+			path = "GUID Resolver for Unity";
+			sourceTree = "<group>";
+		};
+		26580DAF30BE156900FC5DB7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				26580DB030BE156900FC5DB7 /* Main.html */,
+				26580DB330BE156900FC5DB7 /* Icon.png */,
+				26580DB530BE156900FC5DB7 /* Style.css */,
+				26580DB730BE156900FC5DB7 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		26580DC930BE156A00FC5DB7 /* GUID Resolver for Unity Extension */ = {
+			isa = PBXGroup;
+			children = (
+				26580DD630BE156A00FC5DB7 /* Resources */,
+				26580DCA30BE156A00FC5DB7 /* SafariWebExtensionHandler.swift */,
+				26580DCC30BE156A00FC5DB7 /* Info.plist */,
+			);
+			path = "GUID Resolver for Unity Extension";
+			sourceTree = "<group>";
+		};
+		26580DD630BE156A00FC5DB7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				26580DD730BE156A00FC5DB7 /* content */,
+				26580DD830BE156A00FC5DB7 /* manifest.json */,
+			);
+			name = Resources;
+			path = "GUID Resolver for Unity Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		26580DA930BE156900FC5DB7 /* GUID Resolver for Unity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 26580DD330BE156A00FC5DB7 /* Build configuration list for PBXNativeTarget "GUID Resolver for Unity" */;
+			buildPhases = (
+				26580DA630BE156900FC5DB7 /* Sources */,
+				26580DA730BE156900FC5DB7 /* Frameworks */,
+				26580DA830BE156900FC5DB7 /* Resources */,
+				26580DD230BE156A00FC5DB7 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				26580DC830BE156A00FC5DB7 /* PBXTargetDependency */,
+			);
+			name = "GUID Resolver for Unity";
+			productName = "GUID Resolver for Unity";
+			productReference = 26580DAA30BE156900FC5DB7 /* GUID Resolver for Unity.app */;
+			productType = "com.apple.product-type.application";
+		};
+		26580DC430BE156A00FC5DB7 /* GUID Resolver for Unity Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 26580DCF30BE156A00FC5DB7 /* Build configuration list for PBXNativeTarget "GUID Resolver for Unity Extension" */;
+			buildPhases = (
+				26580DC130BE156A00FC5DB7 /* Sources */,
+				26580DC230BE156A00FC5DB7 /* Frameworks */,
+				26580DC330BE156A00FC5DB7 /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "GUID Resolver for Unity Extension";
+			productName = "GUID Resolver for Unity Extension";
+			productReference = 26580DC530BE156A00FC5DB7 /* GUID Resolver for Unity Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		26580DA230BE156900FC5DB7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					26580DA930BE156900FC5DB7 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					26580DC430BE156A00FC5DB7 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 26580DA530BE156900FC5DB7 /* Build configuration list for PBXProject "GUID Resolver for Unity" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 26580DA130BE156900FC5DB7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 26580DAB30BE156900FC5DB7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				26580DA930BE156900FC5DB7 /* GUID Resolver for Unity */,
+				26580DC430BE156A00FC5DB7 /* GUID Resolver for Unity Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		26580DA830BE156900FC5DB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				26580DB430BE156900FC5DB7 /* Icon.png in Resources */,
+				26580DBD30BE156900FC5DB7 /* Main.storyboard in Resources */,
+				26580DB830BE156900FC5DB7 /* Script.js in Resources */,
+				26580DB230BE156900FC5DB7 /* Main.html in Resources */,
+				26580DBF30BE156A00FC5DB7 /* Assets.xcassets in Resources */,
+				26580DB630BE156900FC5DB7 /* Style.css in Resources */,
+			);
+		};
+		26580DC330BE156A00FC5DB7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				26580DDA30BE156A00FC5DB7 /* manifest.json in Resources */,
+				26580DD930BE156A00FC5DB7 /* content in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		26580DA630BE156900FC5DB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				26580DBA30BE156900FC5DB7 /* ViewController.swift in Sources */,
+				26580DAE30BE156900FC5DB7 /* AppDelegate.swift in Sources */,
+			);
+		};
+		26580DC130BE156A00FC5DB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				26580DCB30BE156A00FC5DB7 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		26580DC830BE156A00FC5DB7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 26580DC430BE156A00FC5DB7 /* GUID Resolver for Unity Extension */;
+			targetProxy = 26580DC730BE156A00FC5DB7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		26580DB030BE156900FC5DB7 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				26580DB130BE156900FC5DB7 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		26580DBB30BE156900FC5DB7 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				26580DBC30BE156900FC5DB7 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		26580DCD30BE156A00FC5DB7 /* Debug configuration for PBXProject "GUID Resolver for Unity" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		26580DCE30BE156A00FC5DB7 /* Release configuration for PBXProject "GUID Resolver for Unity" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		26580DD030BE156A00FC5DB7 /* Debug configuration for PBXNativeTarget "GUID Resolver for Unity Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GUID Resolver for Unity Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GUID Resolver for Unity Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.deml.unityguidresolver.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		26580DD130BE156A00FC5DB7 /* Release configuration for PBXNativeTarget "GUID Resolver for Unity Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GUID Resolver for Unity Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GUID Resolver for Unity Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.deml.unityguidresolver.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		26580DD430BE156A00FC5DB7 /* Debug configuration for PBXNativeTarget "GUID Resolver for Unity" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GUID Resolver for Unity/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GUID Resolver for Unity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.deml.unityguidresolver;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		26580DD530BE156A00FC5DB7 /* Release configuration for PBXNativeTarget "GUID Resolver for Unity" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GUID Resolver for Unity/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GUID Resolver for Unity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.deml.unityguidresolver;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		26580DA530BE156900FC5DB7 /* Build configuration list for PBXProject "GUID Resolver for Unity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26580DCD30BE156A00FC5DB7 /* Debug configuration for PBXProject "GUID Resolver for Unity" */,
+				26580DCE30BE156A00FC5DB7 /* Release configuration for PBXProject "GUID Resolver for Unity" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		26580DCF30BE156A00FC5DB7 /* Build configuration list for PBXNativeTarget "GUID Resolver for Unity Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26580DD030BE156A00FC5DB7 /* Debug configuration for PBXNativeTarget "GUID Resolver for Unity Extension" */,
+				26580DD130BE156A00FC5DB7 /* Release configuration for PBXNativeTarget "GUID Resolver for Unity Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		26580DD330BE156A00FC5DB7 /* Build configuration list for PBXNativeTarget "GUID Resolver for Unity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26580DD430BE156A00FC5DB7 /* Debug configuration for PBXNativeTarget "GUID Resolver for Unity" */,
+				26580DD530BE156A00FC5DB7 /* Release configuration for PBXNativeTarget "GUID Resolver for Unity" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 26580DA230BE156900FC5DB7 /* Project object */;
+	validationLevel = 1;
+}

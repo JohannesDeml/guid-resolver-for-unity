@@ -9,3 +9,7 @@
 ehthumbs.db
 Thumbs.db
 report.xml
+# Xcode (Safari app): per-user state and build output
+xcuserdata/
+DerivedData/
+safari/**/build/
